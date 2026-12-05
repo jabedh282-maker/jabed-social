@@ -339,20 +339,149 @@ html[data-skin="sky"] .lb::backdrop{background:rgba(11,37,64,.55)}
 .lb [hidden]{display:none!important}
 [dir="rtl"] .flip{transform:scaleX(-1)}
 html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ---------- v2: polish ---------- */
+.status{display:flex;width:fit-content;align-items:center;gap:9px;margin:0 0 20px;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid var(--line-hi);background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+.grad{background:linear-gradient(100deg,var(--fg) 15%,var(--gold) 55%,var(--ruby) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.portrait::after{content:"";position:absolute;inset:-3px;border-radius:31px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 62%,var(--gold) 80%,var(--ruby) 92%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:spin 7s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.hire{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;color:#fff;background:linear-gradient(120deg,var(--ruby),#b3122e);box-shadow:0 8px 20px -10px rgba(224,33,63,.7);transition:transform .2s}
+html[data-skin="sky"] .hire{background:linear-gradient(120deg,#38bdf8,#0284c7);box-shadow:0 8px 20px -10px rgba(2,132,199,.6)}
+.hire:hover{transform:translateY(-1px)}
+@media (max-width:1060px){.hire{display:none}}
+.menu a{padding:8px 11px}
+
+.facts{grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.facts div{background:var(--bg-2)}
+html[data-skin="sky"] .facts div{background:#fff}
+.facts div+div{border-inline-start:0}
+@media (max-width:960px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.facts div+div{border-top:0}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+
+.marquee{margin-top:56px;border-block:1px solid var(--line);overflow:hidden;background:var(--surface);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-g{display:flex;align-items:center;gap:30px;padding:17px 15px;font-family:"Unbounded",system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap}
+.mq-g i{font-style:normal;color:var(--ruby);font-size:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+main{counter-reset:sec}
+section.block{counter-increment:sec}
+.head>div{position:relative}
+.head>div::before{content:counter(sec,decimal-leading-zero);position:absolute;z-index:-1;top:-46px;inset-inline-start:-4px;pointer-events:none;
+  font:700 96px/1 "Unbounded",system-ui,sans-serif;color:transparent;-webkit-text-stroke:1px var(--line-hi);opacity:.45}
+@media (max-width:760px){.head>div::before{font-size:68px;top:-30px}}
+
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(243,211,166,.09),transparent 50%)}
+html[data-skin="sky"] .card::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(14,165,233,.1),transparent 50%)}
+.card:hover::after{opacity:1}
+.card:hover{box-shadow:0 26px 50px -30px rgba(0,0,0,.7)}
+html[data-skin="sky"] .card:hover{box-shadow:0 26px 50px -28px rgba(12,74,130,.45)}
+.work .shot{position:relative}
+.work .shot::before{content:"";position:absolute;z-index:1;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;
+  background:rgba(12,8,9,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/15px no-repeat;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.work:hover .shot::before,.work:focus-visible .shot::before{opacity:1;transform:none}
+@media (hover:none){.work .shot::before{opacity:1;transform:none}}
+
+.js .rv{opacity:0;translate:0 26px;transition:opacity .8s var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .3s,border-color .3s,box-shadow .3s}
+.js .rv.in{opacity:1;translate:none}
+
+/* ---------- v2: AI Social OS ---------- */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ai-intro{padding:34px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  background:radial-gradient(120% 110% at 0% 0%,rgba(224,33,63,.18),transparent 60%),var(--surface)}
+html[data-skin="sky"] .ai-intro{background:radial-gradient(120% 110% at 0% 0%,rgba(56,189,248,.2),transparent 60%),var(--surface)}
+.ai-intro h3{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.ai-intro p{margin:0;color:var(--muted)}
+.plat{display:flex;gap:8px}
+.plat .sb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.ai-intro .btn{align-self:flex-start;margin-top:6px}
+.ai-mock{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.mock-bar i{width:10px;height:10px;border-radius:50%}
+.mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+.mock-bar span{margin-inline-start:10px;font-family:"Unbounded",system-ui,sans-serif;font-weight:500}
+.mock-bar em{margin-inline-start:auto;font-style:normal;font-weight:700;color:var(--gold)}
+.mock-body{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.mock-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mock-week div{border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-height:76px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.02)}
+.mock-week div.today{border-color:var(--line-hi);background:rgba(224,33,63,.07)}
+html[data-skin="sky"] .mock-week div.today{background:rgba(14,165,233,.08)}
+.mock-week b{font-size:11px;color:var(--muted)}
+.mock-week i{display:block;height:7px;border-radius:4px}
+.c-fb{background:#0866ff}.c-ig{background:linear-gradient(90deg,#fd5949,#d6249f)}.c-tt{background:linear-gradient(90deg,#25f4ee,#fe2c55)}
+.mock-cap{border:1px solid var(--line-hi);border-radius:14px;padding:14px 16px;background:var(--bg-2)}
+html[data-skin="sky"] .mock-cap{background:#fff}
+.mock-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:11px;font-weight:700;color:var(--muted)}
+.mock-tabs span{padding:5px 9px;border-radius:999px;border:1px solid var(--line);transition:background .3s,color .3s}
+.mock-tabs span.on{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.mock-tabs em{margin-inline-start:auto;font-style:normal;color:var(--gold)}
+.mock-txt{margin:0;min-height:3.3em;font-family:"Manrope","Hind Siliguri","Cairo",system-ui,sans-serif;font-size:14.5px;line-height:1.6}
+.mock-txt::after{content:"";display:inline-block;width:2px;height:1em;margin-inline-start:3px;vertical-align:-.15em;background:var(--gold);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.mock-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;font-weight:700;color:var(--gold)}
+.mock-meta span:last-child{color:#22c55e}
+.mock-note{margin:0;padding:0 18px 16px;font-size:12px;color:var(--muted)}
+.ai-flow{grid-column:1/-1;padding:30px 28px 32px}
+.flow-h{margin:0 0 26px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+html[lang="bn"] .flow-h,html[lang="ar"] .flow-h{letter-spacing:0;font-size:14px}
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.flow::before{content:"";position:absolute;top:25px;inset-inline:10%;height:2px;background:linear-gradient(90deg,var(--ruby),var(--gold));opacity:.35}
+.flow::after{content:"";position:absolute;top:22px;inset-inline-start:10%;margin-inline-start:-4px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 2px var(--gold);animation:run 7.5s linear infinite}
+@keyframes run{to{inset-inline-start:90%}}
+.flow li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.flow .ic{position:relative;z-index:1;background:linear-gradient(135deg,rgba(224,33,63,.2),rgba(243,211,166,.08)),var(--bg-2);animation:lit 7.5s infinite;animation-delay:calc(var(--i) * 1.875s)}
+html[data-skin="sky"] .flow .ic{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(255,255,255,.6)),#fff}
+@keyframes lit{0%,16%,100%{box-shadow:0 0 0 0 transparent}4%,10%{box-shadow:0 0 0 6px rgba(224,33,63,.16),0 0 30px rgba(224,33,63,.55);border-color:var(--ruby)}}
+.flow .st{display:flex;flex-direction:column;gap:4px}
+.flow b{font-size:16px}
+.flow small{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.ai-feats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;padding:0;list-style:none}
+@media (max-width:1000px){.ai-feats{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.ai-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr;gap:16px}
+  .flow::before{top:12px;bottom:12px;inset-inline-start:25px;inset-inline-end:auto;width:2px;height:auto;background:linear-gradient(var(--ruby),var(--gold))}
+  .flow::after{display:none}
+  .flow li{flex-direction:row;align-items:flex-start;text-align:start;gap:16px}
+  .flow .st{padding-top:4px}
+  .ai-intro{padding:24px}
+}
+@media (max-width:560px){.ai-feats{grid-template-columns:1fr;gap:10px}.mock-week{gap:4px}.mock-week div{padding:6px 4px;min-height:64px}}
+.svc-ai{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 20px;border-color:var(--line-hi);
+  background:linear-gradient(120deg,rgba(224,33,63,.12),transparent 60%),var(--surface)}
+html[data-skin="sky"] .svc-ai{background:linear-gradient(120deg,rgba(56,189,248,.14),transparent 60%),var(--surface)}
+.svc-ai .ic{margin:0;grid-column:1;grid-row:1/3}
+.svc-ai h3{grid-column:2;grid-row:1;margin:0}
+.svc-ai p{grid-column:2;grid-row:2}
+.svc-ai a{grid-column:3;grid-row:1/3;text-decoration:none;font-weight:700;font-size:14px;color:var(--gold);white-space:nowrap}
+@media (max-width:560px){.svc-ai{grid-template-columns:auto 1fr}.svc-ai a{grid-column:2;grid-row:3;margin-top:6px}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}
+  .status i,.portrait::after,.mq-track,.flow::after,.flow .ic,.mock-txt::after{animation:none!important}}
 </style>
-<script>try{var sk=localStorage.getItem("skin");if(sk==="sky")document.documentElement.setAttribute("data-skin","sky")}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var sk=localStorage.getItem("skin");if(sk==="sky")document.documentElement.setAttribute("data-skin","sky")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mehedi H Jabed","url":"https://jabed-social.vercel.app/","image":"https://jabed-social.vercel.app/me.jpg",
  "jobTitle":"Sales & Marketing","worksFor":{"@type":"Organization","name":"Enma Security Trading Co."},
  "address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},
  "nationality":"Bangladesh","knowsLanguage":["bn","en","hi","ur"],
- "knowsAbout":["Digital Marketing","Graphic Design","Video Editing","Content Creation","Web Development","Sales"],
+ "knowsAbout":["Digital Marketing","Graphic Design","Video Editing","Content Creation","Web Development","Social Media Automation","Artificial Intelligence","Sales"],
  "sameAs":["https://www.facebook.com/share/1ERb8BcRgr/","https://www.instagram.com/mehedihjabed.25","https://www.tiktok.com/@mehedi.h.jabed","https://www.snapchat.com/add/mehedi.jabed"]}
 </script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><!-- Icons: Font Awesome Free 6.5.1, CC BY 4.0, fontawesome.com/license/free --><symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="i-facebook-f" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol><symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="i-tiktok" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></symbol><symbol id="i-snapchat" viewBox="0 0 512 512"><path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.066-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,332.1,36.443C309.515,23.547,283.91,17,256,17S202.6,23.547,180,36.443a129.735,129.735,0,0,0-33.281,26.783c-14.88,17.038-29.152,38.44-32.673,79.161-.992,11.594-1.24,23.435-1.079,34.533-1-.26-2.021-.5-3.051-.719a55.461,55.461,0,0,0-11.717-1.24c-18.687,0-34.125,10.131-40.3,26.449a42.423,42.423,0,0,0,2.046,35.228c4.105,7.774,10.652,14.731,20.014,21.278,2.48,1.736,6.361,4.24,11.246,7.44,2.641,1.711,6.5,4.216,10.28,6.72a11.054,11.054,0,0,1,3.3,3.311c.794,1.624.818,3.373-.36,6.6a102.02,102.02,0,0,1-8.94,15.785c-12.077,17.669-29.363,32.648-51.434,44.639C32.355,348.608,20.2,352.75,15.069,366.7c-3.868,10.528-1.339,22.506,8.494,32.6a49.137,49.137,0,0,0,12.4,9.387,134.337,134.337,0,0,0,30.342,12.139,20.024,20.024,0,0,1,6.126,2.741c3.583,3.137,3.075,7.861,7.849,14.78a34.468,34.468,0,0,0,8.977,9.127c10.019,6.919,21.278,7.353,33.207,7.811,10.776.41,22.989.881,36.939,5.481,5.778,1.91,11.78,5.605,18.736,9.92C194.842,480.951,217.707,495,255.973,495s61.292-14.123,78.118-24.428c6.907-4.24,12.872-7.9,18.489-9.758,13.949-4.613,26.163-5.072,36.939-5.481,11.928-.459,23.187-.893,33.206-7.812a34.584,34.584,0,0,0,10.218-11.16c3.434-5.84,3.348-9.919,6.572-12.771a18.971,18.971,0,0,1,5.753-2.629A134.893,134.893,0,0,0,476.02,408.71a48.344,48.344,0,0,0,13.019-10.193l.124-.149C498.389,388.5,500.708,376.867,496.926,366.6Zm-34.013,18.277c-20.745,11.458-34.533,10.23-45.259,17.137-9.114,5.865-3.72,18.513-10.342,23.076-8.134,5.617-32.177-.4-63.239,9.858-25.618,8.469-41.961,32.822-88.038,32.822s-62.036-24.3-88.076-32.884c-31-10.255-55.092-4.241-63.239-9.858-6.609-4.563-1.24-17.211-10.341-23.076-10.739-6.907-24.527-5.679-45.26-17.075-13.206-7.291-5.716-11.8-1.314-13.937,75.143-36.381,87.133-92.552,87.666-96.719.645-5.046,1.364-9.014-4.191-14.148-5.369-4.96-29.189-19.7-35.8-24.316-10.937-7.638-15.748-15.264-12.2-24.638,2.48-6.485,8.531-8.928,14.879-8.928a27.643,27.643,0,0,1,5.965.67c12,2.6,23.659,8.617,30.392,10.242a10.749,10.749,0,0,0,2.48.335c3.6,0,4.86-1.811,4.612-5.927-.768-13.132-2.628-38.725-.558-62.644,2.84-32.909,13.442-49.215,26.04-63.636,6.051-6.932,34.484-36.976,88.857-36.976s82.88,29.92,88.931,36.827c12.611,14.421,23.225,30.727,26.04,63.636,2.071,23.919.285,49.525-.558,62.644-.285,4.327,1.017,5.927,4.613,5.927a10.648,10.648,0,0,0,2.48-.335c6.745-1.624,18.4-7.638,30.4-10.242a27.641,27.641,0,0,1,5.964-.67c6.386,0,12.4,2.48,14.88,8.928,3.546,9.374-1.24,17-12.189,24.639-6.609,4.612-30.429,19.343-35.8,24.315-5.568,5.134-4.836,9.1-4.191,14.149.533,4.228,12.511,60.4,87.666,96.718C468.629,373.011,476.119,377.524,462.913,384.877Z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol><symbol id="i-bullhorn" viewBox="0 0 512 512"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z"/></symbol><symbol id="i-pen-nib" viewBox="0 0 512 512"><path d="M368.4 18.3L312.7 74.1 437.9 199.3l55.7-55.7c21.9-21.9 21.9-57.3 0-79.2L447.6 18.3c-21.9-21.9-57.3-21.9-79.2 0zM288 94.6l-9.2 2.8L134.7 140.6c-19.9 6-35.7 21.2-42.3 41L3.8 445.8c-3.8 11.3-1 23.9 7.3 32.4L164.7 324.7c-3-6.3-4.7-13.3-4.7-20.7c0-26.5 21.5-48 48-48s48 21.5 48 48s-21.5 48-48 48c-7.4 0-14.4-1.7-20.7-4.7L33.7 500.9c8.6 8.3 21.1 11.2 32.4 7.3l264.3-88.6c19.7-6.6 35-22.4 41-42.3l43.2-144.1 2.8-9.2L288 94.6z"/></symbol><symbol id="i-film" viewBox="0 0 512 512"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM48 368v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H416zM48 240v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H416zM48 112v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zM416 96c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H416zM160 128v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32H192c-17.7 0-32 14.3-32 32zm32 160c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V320c0-17.7-14.3-32-32-32H192z"/></symbol><symbol id="i-camera" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96H64C28.7 96 0 124.7 0 160V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H373.3L362.9 64.8C356.4 45.2 338.1 32 317.4 32H194.6c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></symbol><symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol><symbol id="i-handshake" viewBox="0 0 640 512"><path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8V128h-.7l-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48V352h28.2l91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16V352c0 17.7 14.3 32 32 32H64c17.7 0 32-14.3 32-32V128H16zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128V352c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V144c0-8.8-7.2-16-16-16H544zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2 17 3.6l1.8 6.6-13.5 3.6z"/><path d="M18.8 10.2l2.4.6-.9 3.3-2.6-.7"/><path d="M8.6 12.8l.9 3.4H5.2"/><path d="M3 13.5v6"/></g></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.4a9.3 9.3 0 0 1 12.4 0"/><path d="M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/></g><circle cx="12" cy="19.2" r="1.6" fill="currentColor"/></symbol><symbol id="i-house" viewBox="0 0 576 512"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></symbol><symbol id="i-briefcase" viewBox="0 0 512 512"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></symbol><symbol id="i-layer-group" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-copy" viewBox="0 0 448 512"><path d="M384 336H192c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16l140.1 0L400 115.9V320c0 8.8-7.2 16-16 16zM192 384H384c35.3 0 64-28.7 64-64V115.9c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1H192c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V416H272v32c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192c0-8.8 7.2-16 16-16H96V128H64z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><!-- Icons: Font Awesome Free 6.5.1, CC BY 4.0, fontawesome.com/license/free --><symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="i-facebook-f" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol><symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="i-tiktok" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></symbol><symbol id="i-snapchat" viewBox="0 0 512 512"><path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.066-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,332.1,36.443C309.515,23.547,283.91,17,256,17S202.6,23.547,180,36.443a129.735,129.735,0,0,0-33.281,26.783c-14.88,17.038-29.152,38.44-32.673,79.161-.992,11.594-1.24,23.435-1.079,34.533-1-.26-2.021-.5-3.051-.719a55.461,55.461,0,0,0-11.717-1.24c-18.687,0-34.125,10.131-40.3,26.449a42.423,42.423,0,0,0,2.046,35.228c4.105,7.774,10.652,14.731,20.014,21.278,2.48,1.736,6.361,4.24,11.246,7.44,2.641,1.711,6.5,4.216,10.28,6.72a11.054,11.054,0,0,1,3.3,3.311c.794,1.624.818,3.373-.36,6.6a102.02,102.02,0,0,1-8.94,15.785c-12.077,17.669-29.363,32.648-51.434,44.639C32.355,348.608,20.2,352.75,15.069,366.7c-3.868,10.528-1.339,22.506,8.494,32.6a49.137,49.137,0,0,0,12.4,9.387,134.337,134.337,0,0,0,30.342,12.139,20.024,20.024,0,0,1,6.126,2.741c3.583,3.137,3.075,7.861,7.849,14.78a34.468,34.468,0,0,0,8.977,9.127c10.019,6.919,21.278,7.353,33.207,7.811,10.776.41,22.989.881,36.939,5.481,5.778,1.91,11.78,5.605,18.736,9.92C194.842,480.951,217.707,495,255.973,495s61.292-14.123,78.118-24.428c6.907-4.24,12.872-7.9,18.489-9.758,13.949-4.613,26.163-5.072,36.939-5.481,11.928-.459,23.187-.893,33.206-7.812a34.584,34.584,0,0,0,10.218-11.16c3.434-5.84,3.348-9.919,6.572-12.771a18.971,18.971,0,0,1,5.753-2.629A134.893,134.893,0,0,0,476.02,408.71a48.344,48.344,0,0,0,13.019-10.193l.124-.149C498.389,388.5,500.708,376.867,496.926,366.6Zm-34.013,18.277c-20.745,11.458-34.533,10.23-45.259,17.137-9.114,5.865-3.72,18.513-10.342,23.076-8.134,5.617-32.177-.4-63.239,9.858-25.618,8.469-41.961,32.822-88.038,32.822s-62.036-24.3-88.076-32.884c-31-10.255-55.092-4.241-63.239-9.858-6.609-4.563-1.24-17.211-10.341-23.076-10.739-6.907-24.527-5.679-45.26-17.075-13.206-7.291-5.716-11.8-1.314-13.937,75.143-36.381,87.133-92.552,87.666-96.719.645-5.046,1.364-9.014-4.191-14.148-5.369-4.96-29.189-19.7-35.8-24.316-10.937-7.638-15.748-15.264-12.2-24.638,2.48-6.485,8.531-8.928,14.879-8.928a27.643,27.643,0,0,1,5.965.67c12,2.6,23.659,8.617,30.392,10.242a10.749,10.749,0,0,0,2.48.335c3.6,0,4.86-1.811,4.612-5.927-.768-13.132-2.628-38.725-.558-62.644,2.84-32.909,13.442-49.215,26.04-63.636,6.051-6.932,34.484-36.976,88.857-36.976s82.88,29.92,88.931,36.827c12.611,14.421,23.225,30.727,26.04,63.636,2.071,23.919.285,49.525-.558,62.644-.285,4.327,1.017,5.927,4.613,5.927a10.648,10.648,0,0,0,2.48-.335c6.745-1.624,18.4-7.638,30.4-10.242a27.641,27.641,0,0,1,5.964-.67c6.386,0,12.4,2.48,14.88,8.928,3.546,9.374-1.24,17-12.189,24.639-6.609,4.612-30.429,19.343-35.8,24.315-5.568,5.134-4.836,9.1-4.191,14.149.533,4.228,12.511,60.4,87.666,96.718C468.629,373.011,476.119,377.524,462.913,384.877Z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol><symbol id="i-bullhorn" viewBox="0 0 512 512"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z"/></symbol><symbol id="i-pen-nib" viewBox="0 0 512 512"><path d="M368.4 18.3L312.7 74.1 437.9 199.3l55.7-55.7c21.9-21.9 21.9-57.3 0-79.2L447.6 18.3c-21.9-21.9-57.3-21.9-79.2 0zM288 94.6l-9.2 2.8L134.7 140.6c-19.9 6-35.7 21.2-42.3 41L3.8 445.8c-3.8 11.3-1 23.9 7.3 32.4L164.7 324.7c-3-6.3-4.7-13.3-4.7-20.7c0-26.5 21.5-48 48-48s48 21.5 48 48s-21.5 48-48 48c-7.4 0-14.4-1.7-20.7-4.7L33.7 500.9c8.6 8.3 21.1 11.2 32.4 7.3l264.3-88.6c19.7-6.6 35-22.4 41-42.3l43.2-144.1 2.8-9.2L288 94.6z"/></symbol><symbol id="i-film" viewBox="0 0 512 512"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM48 368v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H416zM48 240v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H416zM48 112v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zM416 96c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H416zM160 128v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32H192c-17.7 0-32 14.3-32 32zm32 160c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V320c0-17.7-14.3-32-32-32H192z"/></symbol><symbol id="i-camera" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96H64C28.7 96 0 124.7 0 160V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H373.3L362.9 64.8C356.4 45.2 338.1 32 317.4 32H194.6c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></symbol><symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol><symbol id="i-handshake" viewBox="0 0 640 512"><path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8V128h-.7l-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48V352h28.2l91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16V352c0 17.7 14.3 32 32 32H64c17.7 0 32-14.3 32-32V128H16zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128V352c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V144c0-8.8-7.2-16-16-16H544zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2 17 3.6l1.8 6.6-13.5 3.6z"/><path d="M18.8 10.2l2.4.6-.9 3.3-2.6-.7"/><path d="M8.6 12.8l.9 3.4H5.2"/><path d="M3 13.5v6"/></g></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.4a9.3 9.3 0 0 1 12.4 0"/><path d="M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/></g><circle cx="12" cy="19.2" r="1.6" fill="currentColor"/></symbol><symbol id="i-house" viewBox="0 0 576 512"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></symbol><symbol id="i-briefcase" viewBox="0 0 512 512"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></symbol><symbol id="i-layer-group" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9zM18.5 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g><rect x="7" y="13" width="4" height="4" rx="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></g></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-copy" viewBox="0 0 448 512"><path d="M384 336H192c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16l140.1 0L400 115.9V320c0 8.8-7.2 16-16 16zM192 384H384c35.3 0 64-28.7 64-64V115.9c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1H192c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V416H272v32c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192c0-8.8 7.2-16 16-16H96V128H64z"/></symbol></svg>
 <a class="skip" href="#work" data-i18n="skip">Skip to content</a>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="spot" aria-hidden="true"></div>
@@ -364,6 +493,7 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
     <a class="brand" href="#top" data-i18n="name">Mehedi H Jabed</a>
     <nav class="menu" aria-label="Main">
       <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#automation" data-i18n="nav.ai">Automation</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#brands" data-i18n="nav.brands">Products</a>
       <a href="#about" data-i18n="nav.about">About</a>
@@ -375,6 +505,7 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
       <button type="button" data-lang="ar" lang="ar" aria-pressed="false">عربي</button>
     </div>
     <button class="skin-btn" id="skin-btn" type="button" aria-label="Switch to Sky theme" title="Sky theme"><span class="dot"></span></button>
+    <a class="hire" href="#contact" data-i18n="hire">Hire me</a>
   </div>
 </header>
 
@@ -382,8 +513,9 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
+        <p class="status"><i aria-hidden="true"></i><span data-i18n="status">Open to new projects</span></p>
         <p class="eyebrow" data-i18n="hero.eb">Marketing, design &amp; sales · Riyadh</p>
-        <h1><span class="nm" data-i18n="name">Mehedi H&nbsp;Jabed</span></h1>
+        <h1><span class="nm grad" data-i18n="name">Mehedi H&nbsp;Jabed</span></h1>
         <p class="lead" data-i18n="hero.lead">I work in sales and marketing at <strong>Enma Security Trading Co.</strong> in Riyadh. Alongside that I design social posts, edit short videos and build simple websites.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#work" data-i18n="cta.see">See my work</a>
@@ -398,8 +530,13 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
         <div><dt data-i18n="f1">In Saudi Arabia</dt><dd data-i18n="f1.v">Since 2019</dd></div>
         <div><dt data-i18n="f2">Current role</dt><dd data-i18n="f2.v">Sales &amp; Marketing, Enma Security</dd></div>
         <div><dt data-i18n="f3">Languages</dt><dd data-i18n="f3.v">Bangla, English, Hindi, Urdu</dd></div>
+        <div><dt data-i18n="f4">Content in</dt><dd data-i18n="f4.v">Arabic, English, Bangla</dd></div>
       </dl>
     </div>
+    <div class="marquee" aria-hidden="true" dir="ltr"><div class="mq-track">
+      <div class="mq-g"><span>Social media design</span><i>✦</i><span>Reels &amp; TikTok</span><i>✦</i><span>AI automation</span><i>✦</i><span>Meta &amp; TikTok ads</span><i>✦</i><span>Branding</span><i>✦</i><span>Websites</span><i>✦</i><span>Sales</span><i>✦</i></div>
+      <div class="mq-g"><span>Social media design</span><i>✦</i><span>Reels &amp; TikTok</span><i>✦</i><span>AI automation</span><i>✦</i><span>Meta &amp; TikTok ads</span><i>✦</i><span>Branding</span><i>✦</i><span>Websites</span><i>✦</i><span>Sales</span><i>✦</i></div>
+    </div></div>
   </section>
 
   <section class="block" id="work">
@@ -442,6 +579,68 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
     </div>
   </section>
 
+  <section class="block" id="automation">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow" data-i18n="ai.eb">My app</span><h2 data-i18n="ai.h">AI Social OS</h2></div>
+        <p data-i18n="ai.p">A web app I built that runs social media on its own with AI: it writes the posts, plans them, publishes on time and reports back.</p>
+      </div>
+      <div class="ai-grid">
+        <article class="card ai-intro">
+          <span class="kind real" data-i18n="ai.kind">Own project · Web app</span>
+          <h3 data-i18n="ai.t">Social media on autopilot</h3>
+          <p data-i18n="ai.d">AI writes the posts, plans the whole month, publishes on time and sends a report, so a brand stays active without daily manual work.</p>
+          <div class="plat" aria-label="Facebook, Instagram, TikTok" role="img">
+            <span class="sb fb"><svg class="ico" aria-hidden="true"><use href="#i-facebook-f"/></svg></span>
+            <span class="sb ig"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+            <span class="sb tt"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
+          </div>
+          <span class="tools" dir="ltr">Web app · AI · Automation · Arabic · English · Bangla</span>
+          <a class="btn btn-primary" href="#contact" data-i18n="ai.cta">Want this for your brand?</a>
+        </article>
+
+        <div class="card ai-mock">
+          <div class="mock-bar" aria-hidden="true" dir="ltr"><i></i><i></i><i></i><span>AI Social OS</span><em>✦ AI</em></div>
+          <div class="mock-body" aria-hidden="true" dir="ltr">
+            <div class="mock-week">
+              <div><b>Mon</b><i class="c-ig"></i></div>
+              <div><b>Tue</b><i class="c-fb"></i><i class="c-tt"></i></div>
+              <div><b>Wed</b><i class="c-ig"></i></div>
+              <div class="today"><b>Thu</b><i class="c-tt"></i><i class="c-ig"></i><i class="c-fb"></i></div>
+              <div><b>Fri</b><i class="c-fb"></i></div>
+              <div><b>Sat</b><i class="c-ig"></i><i class="c-tt"></i></div>
+              <div><b>Sun</b></div>
+            </div>
+            <div class="mock-cap">
+              <div class="mock-tabs"><span data-ml="en" class="on">EN</span><span data-ml="ar">AR</span><span data-ml="bn">BN</span><em>✦ AI caption</em></div>
+              <p class="mock-txt" id="mock-txt">Weekend offer is live! Visit us in Riyadh this Friday ✨</p>
+              <div class="mock-meta"><span>#Riyadh #WeekendOffer</span><span>● Scheduled · Thu 8:00 PM</span></div>
+            </div>
+          </div>
+          <p class="mock-note" data-i18n="ai.mock">Illustration of the app's interface.</p>
+        </div>
+
+        <div class="card ai-flow">
+          <h3 class="flow-h" data-i18n="ai.flow.h">How it works</h3>
+          <ol class="flow">
+            <li style="--i:0"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg></div><span class="st"><b data-i18n="ai.s1">Brief</b><small data-i18n="ai.s1.d">A product, offer or topic</small></span></li>
+            <li style="--i:1"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><span class="st"><b data-i18n="ai.s2">AI writes</b><small data-i18n="ai.s2.d">Caption and hashtags in Arabic, English and Bangla</small></span></li>
+            <li style="--i:2"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div><span class="st"><b data-i18n="ai.s3">Calendar</b><small data-i18n="ai.s3.d">Each post gets a day and time</small></span></li>
+            <li style="--i:3"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-paper-plane"/></svg></div><span class="st"><b data-i18n="ai.s4">Auto-publish</b><small data-i18n="ai.s4.d">Goes live on Facebook, Instagram and TikTok on time</small></span></li>
+            <li style="--i:4"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></div><span class="st"><b data-i18n="ai.s5">Report</b><small data-i18n="ai.s5.d">Reach and engagement in one summary</small></span></li>
+          </ol>
+        </div>
+
+        <ul class="ai-feats">
+          <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></div><h3 data-i18n="ai.f1">Schedule &amp; auto-publish</h3><p data-i18n="ai.f1.p">Set the time once and the app posts on every platform by itself.</p></li>
+          <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><h3 data-i18n="ai.f2">AI captions &amp; hashtags</h3><p data-i18n="ai.f2.p">Captions for Gulf and South Asian audiences in three languages, with matching hashtags.</p></li>
+          <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div><h3 data-i18n="ai.f3">Content calendar</h3><p data-i18n="ai.f3.p">The whole month of posts in one view, easy to move and review.</p></li>
+          <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></div><h3 data-i18n="ai.f4">Reports &amp; analytics</h3><p data-i18n="ai.f4.p">Reach, likes and follower growth gathered into a short report.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="services">
     <div class="wrap">
       <div class="head">
@@ -449,6 +648,7 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
         <p data-i18n="svc.p">What I can take on, on my own or as part of your team.</p>
       </div>
       <ul class="services">
+        <li class="card svc svc-ai"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><h3 data-i18n="s.ai">Social media automation</h3><p data-i18n="s.ai.p">AI captions, content calendars, scheduled posting and reports, run from my own app, AI Social OS.</p><a href="#automation" data-i18n="s.ai.more">See the app →</a></li>
         <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bullhorn"/></svg></div><h3 data-i18n="s.mkt">Digital marketing</h3><p data-i18n="s.mkt.p">Content plans, Meta and TikTok ads, and a short report on what each campaign brought in.</p></li>
         <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pen-nib"/></svg></div><h3 data-i18n="s.gd">Graphic design</h3><p data-i18n="s.gd.p">Social posts, logos, menus and print, in Arabic, English and Bangla.</p></li>
         <li class="card svc"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg></div><h3 data-i18n="s.vid">Video editing</h3><p data-i18n="s.vid.p">Reels and TikToks: cuts, captions, colour and sound.</p></li>
@@ -589,6 +789,19 @@ html[lang="bn"] h1 .latin,html[lang="ar"] h1 .latin{letter-spacing:-.03em}
 <script>
 var I18N = {
   bn: {
+    "nav.ai":"অটোমেশন","hire":"কাজ দিন","status":"নতুন প্রজেক্টের জন্য প্রস্তুত","f4":"কনটেন্টের ভাষা","f4.v":"আরবি, ইংরেজি, বাংলা",
+    "ai.eb":"আমার অ্যাপ","ai.p":"আমার বানানো একটি ওয়েব অ্যাপ, যা AI দিয়ে নিজে থেকেই সোশ্যাল মিডিয়া চালায়: পোস্ট লেখে, প্ল্যান করে, সময়মতো পাবলিশ করে আর রিপোর্ট দেয়।",
+    "ai.kind":"নিজস্ব প্রজেক্ট · ওয়েব অ্যাপ","ai.t":"অটোপাইলটে সোশ্যাল মিডিয়া",
+    "ai.d":"AI পোস্ট লেখে, পুরো মাসের প্ল্যান করে, সময়মতো পাবলিশ করে আর রিপোর্ট পাঠায়, যাতে প্রতিদিন হাতে কাজ না করেও একটি ব্র্যান্ড সক্রিয় থাকে।",
+    "ai.cta":"আপনার ব্র্যান্ডের জন্য চান?","ai.mock":"অ্যাপের ইন্টারফেসের একটি নমুনা চিত্র।","ai.flow.h":"যেভাবে কাজ করে",
+    "ai.s1":"ব্রিফ","ai.s1.d":"একটি পণ্য, অফার বা বিষয়","ai.s2":"AI লেখে","ai.s2.d":"আরবি, ইংরেজি ও বাংলায় ক্যাপশন ও হ্যাশট্যাগ",
+    "ai.s3":"ক্যালেন্ডার","ai.s3.d":"প্রতিটি পোস্টের দিন ও সময় ঠিক হয়","ai.s4":"অটো-পাবলিশ","ai.s4.d":"সময়মতো Facebook, Instagram ও TikTok-এ পোস্ট হয়",
+    "ai.s5":"রিপোর্ট","ai.s5.d":"রিচ ও এনগেজমেন্ট এক সারাংশে",
+    "ai.f1":"শিডিউল ও অটো-পাবলিশ","ai.f1.p":"একবার সময় ঠিক করে দিলেই অ্যাপ প্রতিটি প্ল্যাটফর্মে নিজে পোস্ট করে।",
+    "ai.f2":"AI ক্যাপশন ও হ্যাশট্যাগ","ai.f2.p":"গালফ ও দক্ষিণ এশিয়ার দর্শকদের জন্য তিন ভাষায় ক্যাপশন, সাথে মানানসই হ্যাশট্যাগ।",
+    "ai.f3":"কনটেন্ট ক্যালেন্ডার","ai.f3.p":"পুরো মাসের পোস্ট এক জায়গায়, সহজে সরানো ও রিভিউ করা যায়।",
+    "ai.f4":"রিপোর্ট ও অ্যানালিটিক্স","ai.f4.p":"রিচ, লাইক আর ফলোয়ার বৃদ্ধি একটি ছোট রিপোর্টে।",
+    "s.ai":"সোশ্যাল মিডিয়া অটোমেশন","s.ai.p":"AI ক্যাপশন, কনটেন্ট ক্যালেন্ডার, শিডিউল করা পোস্ট আর রিপোর্ট, আমার নিজের অ্যাপ AI Social OS দিয়ে।","s.ai.more":"অ্যাপটি দেখুন →",
     "title":"মেহেদী হাসান জাবেদ · মার্কেটিং, ডিজাইন ও সেলস, রিয়াদ","name":"মেহেদী হাসান জাবেদ",
     "skip":"মূল অংশে যান","close":"বন্ধ করুন","loc":"রিয়াদ, সৌদি আরব","top":"উপরে যান ↑",
     "nav.work":"কাজ","nav.services":"সেবা","nav.about":"পরিচয়","nav.exp":"অভিজ্ঞতা","nav.contact":"যোগাযোগ",
@@ -641,6 +854,19 @@ var I18N = {
     "cv":"সিভি ডাউনলোড","copy":"কপি","copied":"কপি হয়েছে","selected":"সিলেক্ট হয়েছে","ct.email":"ইমেইল","follow":"সোশ্যাল মিডিয়া"
   },
   ar: {
+    "nav.ai":"الأتمتة","hire":"تواصل للعمل","status":"متاح لمشاريع جديدة","f4":"لغات المحتوى","f4.v":"العربية، الإنجليزية، البنغالية",
+    "ai.eb":"تطبيقي","ai.h":"<bdi dir=\"ltr\">AI Social OS</bdi>","ai.p":"تطبيق ويب بنيته يدير التواصل الاجتماعي تلقائيًا بالذكاء الاصطناعي: يكتب المنشورات، ويخطط لها، وينشرها في وقتها، ثم يرسل تقريرًا.",
+    "ai.kind":"مشروع شخصي · تطبيق ويب","ai.t":"التواصل الاجتماعي على الطيار الآلي",
+    "ai.d":"يكتب الذكاء الاصطناعي المنشورات، ويخطط للشهر كاملًا، وينشر في الموعد، ويرسل تقريرًا، لتبقى العلامة التجارية نشطة دون عمل يدوي يومي.",
+    "ai.cta":"تريده لعلامتك التجارية؟","ai.mock":"رسم توضيحي لواجهة التطبيق.","ai.flow.h":"كيف يعمل",
+    "ai.s1":"الفكرة","ai.s1.d":"منتج أو عرض أو موضوع","ai.s2":"الذكاء الاصطناعي يكتب","ai.s2.d":"نص المنشور والوسوم بالعربية والإنجليزية والبنغالية",
+    "ai.s3":"التقويم","ai.s3.d":"لكل منشور يوم ووقت محددان","ai.s4":"نشر تلقائي","ai.s4.d":"يُنشر على <bdi dir=\"ltr\">Facebook</bdi> و<bdi dir=\"ltr\">Instagram</bdi> و<bdi dir=\"ltr\">TikTok</bdi> في موعده",
+    "ai.s5":"التقرير","ai.s5.d":"الوصول والتفاعل في ملخص واحد",
+    "ai.f1":"الجدولة والنشر التلقائي","ai.f1.p":"حدّد الوقت مرة واحدة، وينشر التطبيق على كل منصة من تلقاء نفسه.",
+    "ai.f2":"نصوص ووسوم بالذكاء الاصطناعي","ai.f2.p":"نصوص لجمهور الخليج وجنوب آسيا بثلاث لغات، مع وسوم مناسبة.",
+    "ai.f3":"تقويم المحتوى","ai.f3.p":"منشورات الشهر كله في عرض واحد، يسهل تحريكها ومراجعتها.",
+    "ai.f4":"التقارير والتحليلات","ai.f4.p":"الوصول والإعجابات ونمو المتابعين في تقرير مختصر.",
+    "s.ai":"أتمتة التواصل الاجتماعي","s.ai.p":"نصوص بالذكاء الاصطناعي، وتقويم محتوى، ونشر مجدول، وتقارير، عبر تطبيقي الخاص <bdi dir=\"ltr\">AI Social OS</bdi>.","s.ai.more":"شاهد التطبيق ←",
     "title":"مهدي حسن جابد · التسويق والتصميم والمبيعات في الرياض","name":"مهدي حسن جابد",
     "skip":"انتقل إلى المحتوى","close":"إغلاق","loc":"الرياض، المملكة العربية السعودية","top":"العودة للأعلى ↑",
     "nav.work":"أعمالي","nav.services":"الخدمات","nav.about":"نبذة عني","nav.exp":"الخبرات","nav.contact":"تواصل معي",
@@ -839,7 +1065,7 @@ document.getElementById('copy-email').addEventListener('click', function () {
   var menu = {}, dock = {};
   document.querySelectorAll('.menu a').forEach(function (a) { menu[a.getAttribute('href').slice(1)] = a; });
   document.querySelectorAll('.dock a[data-spy]').forEach(function (a) { dock[a.getAttribute('data-spy')] = a; });
-  var dockFor = { top: 'top', work: 'work', services: 'work', brands: 'brands', about: 'brands', experience: 'brands', contact: 'contact' };
+  var dockFor = { top: 'top', work: 'work', automation: 'work', services: 'work', brands: 'brands', about: 'brands', experience: 'brands', contact: 'contact' };
   function set(id) {
     Object.keys(menu).forEach(function (k) { menu[k].classList.toggle('on', k === id); });
     var d = dockFor[id] || 'top';
@@ -850,7 +1076,62 @@ document.getElementById('copy-email').addEventListener('click', function () {
   }, { rootMargin: '-45% 0px -50% 0px' });
   var hero = document.querySelector('.hero'); hero.id = hero.id || '';
   io.observe(hero);
-  ['work', 'services', 'brands', 'about', 'experience', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  ['work', 'automation', 'services', 'brands', 'about', 'experience', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Reveal on scroll, staggered inside each group */
+  var items = document.querySelectorAll('main .head, main .facts, main .card, main .contact');
+  var groups = new Map();
+  items.forEach(function (el) {
+    el.classList.add('rv');
+    var p = el.parentElement, n = groups.get(p) || 0;
+    el.style.setProperty('--d', Math.min(n, 5) * 0.08 + 's');
+    groups.set(p, n + 1);
+  });
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); }
+  else {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* Card glow follows the pointer */
+  if (!reduce && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.card'); if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  /* AI Social OS mock: types a caption in each language */
+  var txt = document.getElementById('mock-txt'); if (!txt || reduce) return;
+  var caps = [
+    { l: 'en', d: 'ltr', s: 'Weekend offer is live! Visit us in Riyadh this Friday ✨' },
+    { l: 'ar', d: 'rtl', s: 'عرض نهاية الأسبوع بدأ! زورونا في الرياض يوم الجمعة ✨' },
+    { l: 'bn', d: 'ltr', s: 'উইকেন্ড অফার শুরু! এই শুক্রবার রিয়াদে চলে আসুন ✨' }
+  ];
+  var tabs = document.querySelectorAll('.mock-tabs span'), idx = 0, timer = null, visible = false;
+  function play() {
+    var c = caps[idx], chars = Array.from(c.s), i = 0;
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-ml') === c.l); });
+    txt.dir = c.d; txt.lang = c.l; txt.textContent = '';
+    (function step() {
+      if (!visible) { timer = null; return; }
+      txt.textContent = chars.slice(0, ++i).join('');
+      if (i < chars.length) timer = setTimeout(step, 34);
+      else timer = setTimeout(function () { idx = (idx + 1) % caps.length; play(); }, 2600);
+    })();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !timer) play();
+    }).observe(txt);
+  }
 })();
 </script>
 </body>
